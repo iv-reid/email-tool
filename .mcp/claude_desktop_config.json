@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ivai-gmail": {
+      "command": "C:\\Users\\YourUser\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\ivai-gmail-mcp.exe",
+      "args": [],
+      "env": {
+        "CONFIG_PATH": "C:\\path\\to\\your\\config.yaml"
+      }
+    }
+  }
+}

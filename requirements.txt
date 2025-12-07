@@ -1,0 +1,33 @@
+# Gmail API
+google-api-python-client==2.100.0
+google-auth-httplib2==0.1.1
+google-auth-oauthlib==1.1.0
+
+# HTTP Requests
+requests==2.31.0
+
+# CLI & Output
+typer==0.12.3
+rich==13.7.0
+questionary==2.0.1
+
+# Configuration
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# Retry Logic
+tenacity==8.2.3
+
+# MCP Server
+mcp>=1.0.0
+fastmcp>=0.2.0
+
+# TUI for MCP monitoring
+textual>=0.47.0
+
+# Optional: Development Dependencies (uncomment if needed)
+# pytest==7.4.3
+# pytest-cov==4.1.0
+# black==23.12.1
+# flake8==7.0.0
+# mypy==1.7.1

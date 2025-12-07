@@ -1,0 +1,71 @@
+# Gmail Triage Configuration Example
+# Copy this file to config.local.yaml in the root directory and customize
+
+# Global Ollama settings
+ollama:
+  model: "gmail-triage"  # Ollama model to use for email categorization
+  url: "http://localhost:11434/api/generate"
+  temperature: 0.2  # Lower = more consistent, Higher = more creative
+  timeout: 90  # Request timeout in seconds
+
+# Global Gmail settings
+gmail:
+  scopes:
+    - "https://www.googleapis.com/auth/gmail.modify"
+
+  # Default query for all accounts (can be overridden per account)
+  # See: https://support.google.com/mail/answer/7190?hl=en
+  default_query: "newer_than:7d -in:chats -category:promotions -label:ai/processed"
+
+  # Default labels (can be overridden per account)
+  default_labels:
+    to_hide: "ai/to_hide"
+    to_read: "ai/to_read"
+    to_answer: "ai/to_answer"
+    error: "ai/error"
+    processed: "ai/processed"
+
+  # Inbox management - which categories should be archived (removed from INBOX)
+  # Set to true to remove emails from INBOX for each category
+  archive_categories:
+    hide: true      # Archive low-priority emails (recommended)
+    read: false     # Keep informational emails in inbox
+    answer: false   # Keep actionable emails in inbox
+    error: false    # Keep errors in inbox for review
+
+# Runtime settings
+runtime:
+  dry_run: true  # Set to false to actually label emails
+  max_emails_per_account: 10  # Maximum emails to process per run
+  rate_limit_delay: 0.2  # Seconds between API calls
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/gmail_triage.log"
+
+# Multiple Gmail accounts
+accounts:
+  - name: "personal"
+    enabled: true
+    credentials_file: "credentials.json"
+    token_file: "token.json"
+    # Optional: override default query
+    # query: "newer_than:3d -in:chats"
+    # Optional: override labels with custom prefix
+    # labels:
+    #   to_hide: "personal/hide"
+    #   to_read: "personal/read"
+    #   to_answer: "personal/answer"
+    #   error: "personal/error"
+    #   processed: "personal/processed"
+
+  # Add more accounts as needed:
+  # - name: "work"
+  #   enabled: true
+  #   credentials_file: "credentials_work.json"
+  #   token_file: "token_work.json"
+  #   query: "newer_than:2d -in:chats"
+  #   labels:
+  #     to_hide: "work/hide"
+  #     to_read: "work/read"
+  #     to_answer: "work/answer"
+  #     error: "work/error"
+  #     processed: "work/processed"

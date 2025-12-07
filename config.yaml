@@ -1,0 +1,84 @@
+# Gmail Triage Configuration
+# Copy this file to config.local.yaml and customize for your accounts
+
+# Global Ollama settings
+ollama:
+  model: "llama3.1:8b"
+  url: "http://localhost:11434/api/generate"
+  temperature: 0.2
+  timeout: 60
+
+# Global Gmail settings
+gmail:
+  scopes:
+    - "https://www.googleapis.com/auth/gmail.modify"
+
+  # Default query for all accounts (can be overridden per account)
+  default_query: "newer_than:7d -in:chats -category:promotions -label:ai/processed"
+
+  # Default labels (can be overridden per account)
+  default_labels:
+    to_hide: "ai/to_hide"
+    to_read: "ai/to_read"
+    to_answer: "ai/to_answer"
+    error: "ai/error"
+    processed: "ai/processed"
+
+  # Inbox management - which categories should be archived (removed from INBOX)
+  # Set to true to remove emails from INBOX for each category
+  archive_categories:
+    hide: true      # Archive low-priority emails (recommended)
+    read: false     # Keep informational emails in inbox
+    answer: false   # Keep actionable emails in inbox
+    error: false    # Keep errors in inbox for review
+
+# Runtime settings
+runtime:
+  dry_run: false
+  max_emails_per_account: 100
+  rate_limit_delay: 0.2  # seconds between API calls
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "gmail_triage.log"
+
+# Multiple Gmail accounts
+accounts:
+  - name: "personal"
+    enabled: true
+    credentials_file: "credentials_personal.json"
+    token_file: "token_personal.json"
+
+  - name: "per-fr"
+    enabled: true
+    credentials_file: "credentials_per-fr.json"
+    token_file: "token_per-fr.json" 
+   
+    # Optional: override default query
+    # query: "newer_than:3d -in:chats"
+    # Optional: override labels with custom prefix
+    # labels:
+    #   to_hide: "personal/hide"
+    #   to_read: "personal/read"
+    #   to_answer: "personal/answer"
+    #   error: "personal/error"
+    #   processed: "personal/processed"
+    # Optional: Add custom tags to ALL emails from this account
+    # custom_tags:
+    #   - "personal/inbox"
+    #   - "reviewed"
+
+  # - name: "work"
+  #   enabled: true
+  #   credentials_file: "credentials_work.json"
+  #   token_file: "token_work.json"
+  #   query: "newer_than:2d -in:chats -from:@company.com"
+  #   labels:
+  #     to_hide: "work/hide"
+  #     to_read: "work/read"
+  #     to_answer: "work/answer"
+  #     error: "work/error"
+  #     processed: "work/processed"
+
+  # - name: "side_project"
+  #   enabled: false
+  #   credentials_file: "credentials_sideproject.json"
+  #   token_file: "token_sideproject.json"

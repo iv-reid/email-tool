@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gmail-triage"
+version = "1.0.0"
+description = "AI-powered Gmail email triage using Ollama LLM with MCP integration"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Gmail Triage Team", email = "your-email@example.com"}
+]
+keywords = ["gmail", "email", "triage", "ollama", "llm", "mcp", "claude"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Communications :: Email",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "google-api-python-client==2.100.0",
+    "google-auth-httplib2==0.1.1",
+    "google-auth-oauthlib==1.1.0",
+    "requests==2.31.0",
+    "typer==0.12.3",
+    "rich==13.7.0",
+    "questionary==2.0.1",
+    "pyyaml==6.0.1",
+    "python-dotenv==1.0.0",
+    "tenacity==8.2.3",
+    "mcp>=1.0.0",
+    "fastmcp>=0.2.0",
+    "textual>=0.47.0",
+]
+
+[project.scripts]
+ivai-gmail = "gmail_triage.cli.main:main"
+ivai-gmail-mcp = "gmail_triage.mcp_server:main"
+ivai-gmail-mcp-monitor = "gmail_triage.mcp_server:main_with_monitor"
+
+[tool.setuptools]
+packages = ["gmail_triage"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.package-data]
+"gmail_triage" = ["py.typed"]

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ivai-gmail": {
+      "command": "ivai-gmail-mcp",
+      "args": [],
+      "env": {
+        "CONFIG_PATH": "config.yaml",
+        "LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}
